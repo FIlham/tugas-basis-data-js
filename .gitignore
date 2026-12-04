@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+# File lokal atau hasil ekspor database
+/database/backup-*.sql

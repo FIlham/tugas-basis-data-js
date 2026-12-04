@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peminjaman - Sistem Informasi Perpustakaan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-light">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand" href="/">Perpustakaan</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarUtama"
+              aria-controls="navbarUtama" aria-expanded="false" aria-label="Buka navigasi">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarUtama">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/">Buku</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/peminjaman.html">Peminjaman</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <div class="mb-3">
+      <h1 class="h3 judul-halaman mb-0">Peminjaman Buku</h1>
+      <p class="text-muted mb-0">Catat peminjaman, pengembalian, dan hapus transaksi.</p>
+    </div>
+
+    <div id="pesan"></div>
+
+    <!-- Form pinjam di atas tabel -->
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <form id="formPinjam" novalidate>
+          <div class="row g-3 align-items-start">
+            <div class="col-md-6 col-lg-3">
+              <label for="id_anggota" class="form-label">Anggota</label>
+              <select class="form-select" id="id_anggota" name="id_anggota" required>
+                <option value="">Memuat anggota...</option>
+              </select>
+              <div class="invalid-feedback">Pilih anggota.</div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+              <label for="id_buku" class="form-label">Buku</label>
+              <select class="form-select" id="id_buku" name="id_buku" required>
+                <option value="">Memuat buku...</option>
+              </select>
+              <div class="invalid-feedback">Pilih buku yang masih memiliki stok.</div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <label for="tgl_pinjam" class="form-label">Tanggal Pinjam</label>
+              <input type="date" class="form-control" id="tgl_pinjam" name="tgl_pinjam" required>
+              <div class="invalid-feedback">Tanggal pinjam wajib diisi.</div>
+            </div>
+
+            <div class="col-md-6 col-lg-2 d-grid align-self-end">
+              <label class="form-label d-none d-lg-block">&nbsp;</label>
+              <button type="submit" class="btn btn-primary" id="btnPinjam">Pinjamkan</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h2 class="h5 mb-0">Daftar Transaksi</h2>
+        <div class="d-flex align-items-center gap-2">
+          <label for="filterStatus" class="form-label mb-0 text-nowrap">Status</label>
+          <select class="form-select form-select-sm" id="filterStatus">
+            <option value="">Semua</option>
+            <option value="dipinjam">Dipinjam</option>
+            <option value="kembali">Kembali</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Anggota</th>
+                <th scope="col">Buku</th>
+                <th scope="col">Tgl Pinjam</th>
+                <th scope="col">Tgl Kembali</th>
+                <th scope="col">Terlambat</th>
+                <th scope="col">Status</th>
+                <th scope="col" class="text-end">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelPeminjaman">
+              <tr>
+                <td colspan="8" class="text-center text-muted py-4">Memuat data...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/peminjaman.js"></script>
+</body>
+</html>

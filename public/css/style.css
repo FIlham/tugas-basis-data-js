@@ -1,0 +1,28 @@
+:root {
+  --perpus-primary: #1f4e79;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.navbar-brand {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.table thead th {
+  white-space: nowrap;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+#pesan .alert {
+  margin-bottom: 0.5rem;
+}
+
+.judul-halaman {
+  font-weight: 600;
+}
