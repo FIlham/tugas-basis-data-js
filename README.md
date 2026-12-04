@@ -6,9 +6,9 @@ Aplikasi web sederhana untuk mengelola data buku, anggota, dan peminjaman. Dibua
 
 | Keterangan | Isi |
 | --- | --- |
-| Nama |  |
-| Kelas |  |
-| NIM |  |
+| Nama | Marsheila Helsa Savera |
+| Kelas | 2026E |
+| NIM | 20691397159 |
 
 ## Fitur
 
